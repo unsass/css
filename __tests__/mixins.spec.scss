@@ -137,6 +137,38 @@
                 }
             }
         }
+
+        @include it("Should keep a `false` fallback in `var()`.") {
+            @include assert {
+                @include output(false) {
+                    .test {
+                        @include css.declaration(content, custom-properties.create(foo, false));
+                    }
+                }
+
+                @include expect(false) {
+                    .test {
+                        content: var(--foo, false);
+                    }
+                }
+            }
+        }
+
+        @include it("Should return a CSS declaration with `var()` without fallback.") {
+            @include assert {
+                @include output(false) {
+                    .test {
+                        @include css.declaration(color, custom-properties.create(foo));
+                    }
+                }
+
+                @include expect(false) {
+                    .test {
+                        color: var(--foo);
+                    }
+                }
+            }
+        }
     }
 
     @include describe("selector()") {
