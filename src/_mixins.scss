@@ -4,8 +4,7 @@
 
 @use "sass:meta";
 @use "sass:list";
-@use "sass:string";
-@use "@unsass/utilities";
+@use "@unsass/string";
 @use "./custom-properties";
 @use "./functions";
 
@@ -132,7 +131,7 @@
     }
 
     @if meta.type-of(functions.number(string.slice($key, 1, $end-at: 1))) == "number" {
-        $key: utilities.string-replace(\3 #{string.unquote($key)}, " ");
+        $key: string.replace(\3 #{string.unquote($key)}, " ");
     }
 
     @if $suffix and $nested-selector {
