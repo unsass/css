@@ -1,172 +1,63 @@
-# CSS
+# @unsass/css
 
-[![Version](https://flat.badgen.net/npm/v/@unsass/css)](https://www.npmjs.com/package/@unsass/css)
-[![Downloads](https://flat.badgen.net/npm/dt/@unsass/css)](https://www.npmjs.com/package/@unsass/css)
-[![License](https://flat.badgen.net/npm/license/@unsass/css)](https://www.npmjs.com/package/@unsass/css)
+[![npm version](https://img.shields.io/npm/v/@unsass/css?style=flat-square)](https://www.npmjs.com/package/@unsass/css)
+[![npm downloads](https://img.shields.io/npm/dm/@unsass/css?style=flat-square)](https://www.npmjs.com/package/@unsass/css)
+[![License](https://img.shields.io/npm/l/@unsass/css?style=flat-square)](https://github.com/unsass/css/blob/main/LICENSE.md)
+[![Docs](https://img.shields.io/badge/docs-unsass.dev-blue?style=flat-square)](https://unsass.dev/css/getting-started)
 
-## Introduction
+[![@unsass/css](https://raw.githubusercontent.com/unsass/css/main/.github/banner.svg)](https://unsass.dev/css/getting-started)
 
-CSS is a lightweight Sass toolkit that provides composable mixins for authoring and managing CSS property declarations.
-Use it to emit direct declarations or map values to CSS custom-properties so style tokens are consistent and
-configurable across a project.
+A Sass toolkit for emitting CSS declarations and selectors consistently — with built-in support for defining
+and consuming CSS custom properties.
 
-<div align="center">
-
-![CSS](.github/banner.svg)
-
-</div>
-
-## Installing
+## Installation
 
 ```shell
 npm install @unsass/css
 ```
 
+Requires Dart Sass `>= 1.95.0`.
+
 ## Usage
 
 ```scss
 @use "@unsass/css";
+@use "@unsass/css/custom-properties" as cp;
 
 .foo {
-    @include css.declaration(color, darkcyan);
-}
-```
-
-## Mixins
-
-### `declaration($property, $value, $important)`
-
-Sets a CSS declaration, with optional `!important`. Accepts a custom-property record (see `custom-properties.create()`
-below) as either the property or the value to read or write a CSS custom property.
-
-```scss
-@use "@unsass/css";
-
-.foo {
-    @include css.declaration(color, darkcyan); // Standard declaration.
-    @include css.declaration(font-size, 16px, true); // Declaration with `!important`.
-    @include css.declaration(box-shadow, (0 0 10px 5px rgba(darkcyan, 0.75), inset 0 0 10px 5px rgba(darkcyan, 0.75))); // Comma-separated values list.
+    @include css.declaration(color, cp.create("brand", darkcyan));
 }
 ```
 
 ```css
 .foo {
-    color: darkcyan;
-    font-size: 16px !important;
-    box-shadow: 0 0 10px 5px rgba(darkcyan, 0.75), inset 0 0 10px 5px rgba(darkcyan, 0.75);
+    color: var(--brand, darkcyan);
 }
 ```
 
-#### With a custom property
+## API
 
-```scss
-@use "@unsass/css";
-@use "@unsass/css/custom-properties";
+### Mixins
 
-.foo {
-    @include css.declaration(custom-properties.create(--foo, darkcyan));
-    @include css.declaration(color, custom-properties.create(--foo, darkcyan));
-    @include css.declaration(color, custom-properties.create(--foo, custom-properties.create(--bar, darkcyan)));
-}
-```
+| Mixin | Description |
+|---|---|
+| [`declaration($property, $value, $important)`](https://unsass.dev/css/mixins#declaration-property-value-important) | Emits a declaration, with custom-property support. |
+| [`selector($key, $separator, $suffix, $selector)`](https://unsass.dev/css/mixins#selector-key-separator-suffix-selector) | Prefixed or suffixed class selector. |
 
-```css
-.foo {
-    --foo: darkcyan;
-    color: var(--foo, darkcyan);
-    color: var(--foo, var(--bar, darkcyan));
-}
-```
+### Functions — `@unsass/css/custom-properties`
 
-### `selector($key, $separator, $suffix, $selector)`
+| Function | Description |
+|---|---|
+| [`cp.create($name, $fallback)`](https://unsass.dev/css/functions#cp-create-name-fallback) | Builds a custom-property reference. |
+| [`cp.get-varname($custom-prop)`](https://unsass.dev/css/functions#cp-get-varname-custom-prop) | Name of a reference. |
+| [`cp.get-fallback($custom-prop)`](https://unsass.dev/css/functions#cp-get-fallback-custom-prop) | Fallback of a reference. |
+| [`cp.is-custom-prop($value)`](https://unsass.dev/css/functions#cp-is-custom-prop-value) | Whether a value is a reference. |
+| [`cp.create-var($custom-prop)`](https://unsass.dev/css/functions#cp-create-var-custom-prop) | Resolves a reference into `var()`. |
 
-Builds a suffixed class selector from a key, useful for generating responsive class variants (e.g. `lg:foo` or
-`foo:lg`) without repeating the base selector.
+## Documentation
 
-```scss
-@use "@unsass/css";
+Full reference, examples and best practices on **[unsass.dev](https://unsass.dev/css/getting-started)**.
 
-.foo {
-    @include css.selector(md) {
-        background: darkcyan;
-    }
-}
-```
+## License
 
-```css
-.md:foo {
-    background: darkcyan;
-}
-```
-
-```scss
-@use "@unsass/css";
-
-.foo {
-    @include css.selector(md, $suffix: true) {
-        background: darkcyan;
-    }
-}
-```
-
-```css
-.foo:md {
-    background: darkcyan;
-}
-```
-
-## Custom properties
-
-Import `@unsass/css/custom-properties` to build custom-property records consumed by `css.declaration()`.
-
-### `create($name, $fallback)`
-
-Builds a custom-property record from a name and an optional fallback, ready to be resolved with `create-var()`.
-
-```scss
-@use "@unsass/css/custom-properties";
-
-$prop: custom-properties.create(--foo, darkcyan);
-// (varname: --foo, fallback: darkcyan)
-```
-
-### `get-varname($custom-prop)`
-
-Returns the variable name of a custom-property record.
-
-```scss
-@use "@unsass/css/custom-properties";
-
-$name: custom-properties.get-varname(custom-properties.create(--foo)); // "--foo"
-```
-
-### `get-fallback($custom-prop)`
-
-Returns the fallback of a custom-property record.
-
-```scss
-@use "@unsass/css/custom-properties";
-
-$fallback: custom-properties.get-fallback(custom-properties.create(--foo, darkcyan)); // darkcyan
-```
-
-### `is-custom-prop($value)`
-
-Returns whether a value is a custom-property record built by `create()`.
-
-```scss
-@use "@unsass/css/custom-properties";
-
-$is-prop: custom-properties.is-custom-prop(custom-properties.create(--foo)); // true
-$is-prop: custom-properties.is-custom-prop(darkcyan); // false
-```
-
-### `create-var($custom-prop)`
-
-Resolves a custom-property record into a `var()` expression, chaining nested fallback custom-properties.
-
-```scss
-@use "@unsass/css/custom-properties";
-
-$var: custom-properties.create-var(custom-properties.create(--foo, darkcyan)); // var(--foo, darkcyan)
-```
+[MIT](https://github.com/unsass/css/blob/main/LICENSE.md)
