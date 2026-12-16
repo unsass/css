@@ -7,12 +7,18 @@
 @use "sass:string";
 
 ///
-/// Build a custom-property record, ready to be resolved with `create-var()`.
+/// Build a custom-property record, ready to be declared or resolved with `create-var()`.
+///
+/// @example scss
+///   $primary: cp.create(primary, darkcyan);
+///   // (varname: --primary, fallback: darkcyan)
 ///
 /// @param {string} $name - Custom property name, with or without the leading `--`.
 /// @param {*} $fallback [null] - Fallback value, or another custom-property record to chain.
 ///
 /// @return {map} A custom-property record holding `varname` and `fallback`.
+///
+/// @see {function} create-var
 ///
 /// @access public
 ///
@@ -30,9 +36,13 @@
 ///
 /// Get the variable name of a custom-property record.
 ///
+/// @example scss
+///   $name: cp.get-varname(cp.create(primary, darkcyan));
+///   // --primary
+///
 /// @param {map} $custom-prop - Custom-property record built by `create()`.
 ///
-/// @return {string} The custom property name (e.g. `--foo`).
+/// @return {string} The custom property name.
 ///
 /// @see {function} create
 ///
@@ -44,6 +54,10 @@
 
 ///
 /// Get the fallback of a custom-property record.
+///
+/// @example scss
+///   $fallback: cp.get-fallback(cp.create(primary, darkcyan));
+///   // darkcyan
 ///
 /// @param {map} $custom-prop - Custom-property record built by `create()`.
 ///
@@ -60,9 +74,13 @@
 ///
 /// Check whether a value is a custom-property record built by `create()`.
 ///
+/// @example scss
+///   $result: cp.is-custom-prop(cp.create(primary));
+///   // true
+///
 /// @param {*} $value - Value to test.
 ///
-/// @return {boolean} `true` when `$value` is a custom-property record.
+/// @return {boolean} `true` when the value is a custom-property record, `false` otherwise.
 ///
 /// @see {function} create
 ///
@@ -75,13 +93,23 @@
 ///
 /// Resolve a custom-property record into a `var()` expression, chaining nested fallbacks.
 ///
+/// Only a `null` fallback is omitted: `false` is kept as a valid fallback value.
+///
+/// @example scss
+///   .foo {
+///     color: cp.create-var(cp.create(primary, cp.create(secondary, darkcyan)));
+///   }
+///
+/// @example css
+///   .foo {
+///     color: var(--primary, var(--secondary, darkcyan));
+///   }
+///
 /// @param {map} $custom-prop - Custom-property record built by `create()`.
 ///
 /// @return {string} A `var()` expression for the custom property and its resolved fallback.
 ///
-/// @see {function} get-varname
-/// @see {function} get-fallback
-/// @see {function} is-custom-prop
+/// @see {function} create
 ///
 /// @access public
 ///

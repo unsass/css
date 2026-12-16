@@ -32,44 +32,44 @@
 // ------------------------------------------------------------------------- //
 
 ///
-/// @example - scss
+/// Write a CSS declaration, resolving custom-property records into `var()` expressions.
+///
+/// @example scss
 ///   .foo {
-///     @include declaration(color, darkcyan);
+///     @include css.declaration(color, darkcyan);
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   .foo {
 ///     color: darkcyan;
 ///   }
 ///
-/// @example - scss
+/// @example scss
 ///   .foo {
-///     @include declaration(color, darkcyan, true);
+///     @include css.declaration(color, darkcyan, true);
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   .foo {
 ///     color: darkcyan !important;
 ///   }
 ///
-/// @example - scss
+/// @example scss
 ///   .foo {
-///     @include declaration(box-shadow, (0 0 10px 5px rgba(darkcyan, 0.75), inset 0 0 10px 5px rgba(darkcyan, 0.75)));
+///     @include css.declaration(color, cp.create(primary, darkcyan));
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   .foo {
-///     box-shadow: 0 0 10px 5px rgba(darkcyan, 0.75), inset 0 0 10px 5px rgba(darkcyan, 0.75);
+///     color: var(--primary, darkcyan);
 ///   }
 ///
-/// @param {string} $property - CSS property name, or a custom-property record to declare directly.
+/// @param {string | map} $property - CSS property name, or a custom-property record to declare directly.
 /// @param {*} $value [null] - Value to assign, or a custom-property record to resolve as a `var()`.
 /// @param {boolean} $important [false] - Append `!important` when `true`.
 ///
-/// @see {function} custom-properties.is-custom-prop
-/// @see {function} custom-properties.get-varname
-/// @see {function} custom-properties.get-fallback
-/// @see {function} custom-properties.create-var
+/// @see {function} create
+/// @see {function} create-var
 ///
 /// @access public
 ///
@@ -84,36 +84,42 @@
 }
 
 ///
-/// @example - scss
+/// Prefix or suffix a class selector with a key, such as a breakpoint or a state.
+///
+/// A leading digit in the key is escaped automatically, so `2xl` stays a valid class name.
+///
+/// @example scss
 ///   .foo {
-///     @include selector(md) {
-///       background: darkcyan;
+///     @include css.selector("md") {
+///       color: darkcyan;
 ///     }
 ///   }
 ///
-/// @example - css
-///   .md:foo {
-///     background: darkcyan;
+/// @example css
+///   .md\:foo {
+///     color: darkcyan;
 ///   }
 ///
-/// @example - scss
+/// @example scss
 ///   .foo {
-///     @include selector(md, $suffix: true) {
-///       background: darkcyan;
+///     @include css.selector("md", $suffix: true) {
+///       color: darkcyan;
 ///     }
 ///   }
 ///
-/// @example - css
-///   .foo:md {
-///     background: darkcyan;
+/// @example css
+///   .foo\:md {
+///     color: darkcyan;
 ///   }
 ///
-/// @param {string} $key - Suffix key; a leading digit is escaped automatically.
+/// @param {string} $key - Key to add to the selector.
 /// @param {string} $separator [":"] - Separator inserted between the selector and the key.
 /// @param {boolean} $suffix [false] - Append the key after the selector instead of prefixing it.
 /// @param {string | list} $selector [&] - Class selector to combine with, defaults to the current selector.
 ///
-/// @see {function} functions.number
+/// @content Styles applied to the prefixed or suffixed selector.
+///
+/// @throw Invalid `$selector` selector. Choose a class selector instead.
 ///
 /// @link https://sparkbox.com/foundry/responsive_class_suffixes_automating_classes_with_sass_mixins_and_sass_maps
 ///

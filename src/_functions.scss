@@ -1,5 +1,5 @@
 // ============================================================================================= //
-//                                            MIXINS                                             //
+//                                           FUNCTIONS                                           //
 // ============================================================================================= //
 
 @use "sass:map";
@@ -20,7 +20,9 @@
 ///
 /// @param {number | string} $value - Number to pass through, or a single numeral character to convert.
 ///
-/// @return {number} The resulting number.
+/// @return {number | null} The resulting number, or `null` when the character is not a digit.
+///
+/// @throw Invalid string type for `$value` value.
 ///
 /// @access private
 ///
