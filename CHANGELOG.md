@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.3.1](https://github.com/unsass/css/compare/v3.3.0...v3.3.1) (2026-12-16)
+
+### Bug Fixes
+
+* **custom-properties:** keep a false fallback in create-var() ([548f16c](https://github.com/unsass/css/commit/548f16c2fa4a79a0a8dae4dc24920e0e2de4e59f))
+* replace @unsass/utilities with @unsass/string to stop leaking stylelint comments ([0b3dd50](https://github.com/unsass/css/commit/0b3dd500666ad87eb5cf976c9db1eee392e214a3))
+
 ## [3.3.0](https://github.com/unsass/css/compare/v3.2.0...v3.3.0) (2026-09-19)
 
 ### Dependencies
